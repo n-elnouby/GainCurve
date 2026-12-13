@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magermasse- &amp; FFMI-Rechner: Wie viel Muskeln kannst du noch aufbauen? | GainCurve</title>
+<meta name="description" content="Kostenloser Rechner für deine fettfreie Masse. Größe, Gewicht und Körperfett eingeben und Magermasse, FFMI, Abstand zu deinem natürlichen Limit und das realistische nächste Jahr sehen.">
+<meta name="theme-color" content="#F6F2EB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131318" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6815361794">
+<link rel="canonical" href="https://n-elnouby.github.io/GainCurve/de/magermasse-rechner.html">
+<link rel="alternate" hreflang="de" href="https://n-elnouby.github.io/GainCurve/de/magermasse-rechner.html">
+<link rel="alternate" hreflang="en" href="https://n-elnouby.github.io/GainCurve/lean-mass-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Magermasse- &amp; FFMI-Rechner: Wie viel Muskeln kannst du noch aufbauen? | GainCurve">
+<meta property="og:description" content="Kostenloser Rechner für deine fettfreie Masse. Größe, Gewicht und Körperfett eingeben und Magermasse, FFMI, Abstand zu deinem natürlichen Limit und das realistische nächste Jahr sehen.">
+<meta property="og:url" content="https://n-elnouby.github.io/GainCurve/de/magermasse-rechner.html">
+<meta property="og:image" content="https://n-elnouby.github.io/GainCurve/assets/img/og-de.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.page.wide { max-width: 860px; }
+.page .lead-s { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 640px; }
+.calc { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; display: grid; gap: 16px; }
+.calc .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.calc label, .calc .lbl { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.calc input[type=number] { width: 100%; font: inherit; font-size: 18px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.calc input[type=number]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.calc .pair { display: flex; gap: 8px; }
+.calc .seg { display: inline-flex; background: var(--sunk); border-radius: 12px; padding: 3px; }
+.calc .seg input { position: absolute; opacity: 0; pointer-events: none; }
+.calc .seg label { margin: 0; padding: 7px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 15px; color: var(--muted); }
+.calc .seg input:checked + label { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.calc .seg input:focus-visible + label { outline: 2px solid var(--accent); }
+.calc .note { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.calc button { justify-self: start; font: inherit; font-weight: 700; font-size: 17px; color: #fff; background: var(--accent-strong); border: 0; border-radius: 14px; padding: 12px 22px; cursor: pointer; }
+.calc button:hover { filter: brightness(1.08); }
+.calc .err { color: var(--accent-text); margin: 0; font-weight: 600; }
+.calc [hidden] { display: none !important; }
+.result { margin-top: 22px; display: grid; gap: 14px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.stat { background: var(--surface); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); }
+.stat .k { font-size: 14px; color: var(--muted); font-weight: 600; }
+.stat .v { font-family: var(--display); font-size: 30px; line-height: 1.15; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.stat .s { font-size: 14px; color: var(--muted); }
+.bar { height: 10px; background: var(--sunk); border-radius: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
+.advice { background: var(--accent-soft); border-radius: 18px; padding: 18px 20px; }
+.advice h3 { margin: 0 0 4px; font-size: 21px; }
+.advice p { margin: 0; }
+.chartbox { background: var(--surface); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); }
+.chartbox h3 { margin: 0 0 8px; font-size: 18px; }
+.chartbox svg { width: 100%; height: auto; display: block; }
+.chartbox svg text { fill: var(--muted); font-size: 12px; font-family: inherit; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); margin-top: 8px; padding: 0; list-style: none; }
+.legend li::before { content: ""; display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--accent); vertical-align: middle; margin-right: 6px; }
+.legend li.slow::before { border-top: 2px dashed var(--muted); }
+.legend li.ceil::before { border-top: 2px dotted var(--green); }
+.page .short { margin-top: 32px; }
+.page .short h3 { margin: 0 0 6px; font-size: 21px; }
+.page .short p { margin: 0 0 14px; }
+.page ol.how { padding-left: 20px; }
+.page ol.how li { margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="./"><img src="../assets/img/icon.png" alt="" width="34" height="34">GainCurve</a>
+<nav class="main" aria-label="Hauptmenü">
+<a class="hide-s" href="./#features">Funktionen</a><a class="hide-s" href="./#faq">FAQ</a><a href="support.html">Support</a>
+<a class="lang" href="../lean-mass-calculator.html" hreflang="en" lang="en">English</a>
+</nav></div></header>
+<main id="main" class="page wide">
+<p class="eyebrow">Kostenloser Rechner</p>
+<h1>Magermasse- &amp; FFMI-Rechner</h1>
+<p class="lead-s">Gib Größe, Gewicht und Körperfett ein. Du siehst deine Magermasse, deinen FFMI, wie viel Muskeln du realistisch noch aufbauen kannst und ob du zuerst aufbauen oder abnehmen solltest.</p>
+<form class="calc" id="lean" novalidate>
+<div class="row">
+ <div><span class="lbl">Geschlecht</span><div class="seg"><input type="radio" name="sex" id="sm" value="male" checked><label for="sm">Mann</label><input type="radio" name="sex" id="sf" value="female"><label for="sf">Frau</label></div></div>
+ <div><span class="lbl">Einheiten</span><div class="seg"><input type="radio" name="units" id="um" value="metric" checked><label for="um">kg · cm</label><input type="radio" name="units" id="ui" value="imperial"><label for="ui">lb · ft</label></div></div>
+</div>
+<div class="row">
+ <div data-u="metric"><label for="cm">Größe (cm)</label><input type="number" id="cm" inputmode="decimal" placeholder="180" min="120" max="230"></div>
+ <div data-u="imperial" hidden><span class="lbl">Größe (ft, in)</span><div class="pair"><input type="number" id="ft" inputmode="numeric" placeholder="5" aria-label="ft"><input type="number" id="in" inputmode="decimal" placeholder="11" aria-label="in"></div></div>
+ <div data-u="metric"><label for="kg">Gewicht (kg)</label><input type="number" id="kg" inputmode="decimal" placeholder="80" min="30" max="250"></div>
+ <div data-u="imperial" hidden><label for="lb">Gewicht (lb)</label><input type="number" id="lb" inputmode="decimal" placeholder="176"></div>
+ <div><label for="bf">Körperfett (%)</label><input type="number" id="bf" inputmode="decimal" placeholder="18" min="3" max="60"></div>
+</div>
+<p class="note">Von einer smarten Waage, einer Caliper-Messung oder einem DEXA-Scan. Bei einer Waage den Schnitt einiger Tage nehmen.</p>
+<p class="err" id="err" hidden>Gib Größe, Gewicht und Körperfett in einem realistischen Bereich ein.</p>
+<button type="submit">Berechnen</button>
+</form>
+<div class="result" id="out" hidden aria-live="polite"></div>
+<div class="short"><h3>GainCurve hält das für dich aktuell</h3><p>GainCurve liest dein Körperfett über Apple Health von deiner smarten Waage, nutzt deinen geglätteten Gewichtstrend statt einer einzelnen Messung und zeigt diese Kurve in der App, zusammen mit deinem nächsten Schwerpunkt. Kostenlos, ohne Konto.</p><a class="btn" href="https://apps.apple.com/de/app/id6815361794"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="small">Laden im</span><span class="big">App Store</span></span></a></div>
+<h2>So rechnet der Rechner</h2>
+<ol class="how"><li><strong>Magermasse</strong> = Gewicht × (1 − Körperfett). Das ist alles außer Fett: Muskeln, Knochen, Organe und Wasser.</li><li><strong>FFMI</strong> (Fettfreie-Masse-Index) = Magermasse ÷ Größe². Wie der BMI, nur für die fettfreie Masse, normiert auf 1,80 m (+ 6,1 × (1,8 − Größe in m)), damit große und kleine Menschen vergleichbar sind (Kouri et al., 1995).</li><li><strong>Natürliches Limit</strong>: ein normierter FFMI von etwa 25 bei Männern und 21 bei Frauen, ungefähr dort, wo Athleten ohne Doping ankommen. Einige liegen darüber, die meisten erreichen es nie.</li><li><strong>Tempo</strong>: Ein Jahr gutes Training bringt etwa 30 % der Muskelmasse, die dir noch bis zum Limit fehlt, höchstens etwa 7 kg (Männer) bzw. 3,5 kg (Frauen). Deshalb wird es langsamer, je näher du kommst.</li></ol>
+<h2>Fragen</h2>
+<div class="faq-list"><details><summary>Was ist ein guter FFMI?</summary><p>Bei Männern sind etwa 18–20 typisch für Untrainierte, 21–23 deutlich trainiert und 24–25 nah am natürlichen Limit. Bei Frauen etwa 3–4 Punkte weniger.</p></details><details><summary>Wie genau ist das?</summary><p>So genau wie dein Körperfettwert. Smarte Waagen liegen oft 3–5 Prozentpunkte daneben, messen aber von Tag zu Tag ähnlich, also sagt der Verlauf über Wochen mehr als ein einzelner Wert. Ein DEXA-Scan ist die genaueste gängige Methode.</p></details><details><summary>Erst aufbauen oder erst abnehmen?</summary><p>Als Faustregel: Männer über 20 % Körperfett (Frauen über 30 %) nehmen besser zuerst ab. Unter 15 % (Frauen 22 %) und mit Luft nach oben lohnt sich ein sauberer Aufbau. Der Rechner nutzt dieselbe Regel wie die App.</p></details><details><summary>Werden meine Daten gespeichert?</summary><p>Nein. Die Rechnung läuft in deinem Browser, es wird nichts gesendet.</p></details></div>
+
+<script>
+(function () {
+  var L = {"lean": "Magermasse", "fat": "{v} Fettmasse", "ffmi": "FFMI", "ffmi_sub": "normiert auf 1,80 m · roh {v}", "left": "Noch aufzubauen", "left_sub": "bis zum natürlichen Limit von FFMI {v}", "year": "Nächste 12 Monate", "year_sub": "realistisch mit gutem Training und sauberem Aufbau", "progress": "{v} % des Wegs von untrainiert bis zu deinem natürlichen Limit", "chart": "Deine Magermasse in den nächsten 5 Jahren", "likely": "Wahrscheinlich: gutes Training und sauberer Aufbau", "slow": "Langsamer: Training oder Essen nicht ganz passend", "ceiling": "Natürliches Limit", "now": "Jetzt", "yr": "{v} J.", "error": "Gib Größe, Gewicht und Körperfett in einem realistischen Bereich ein.", "advice": {"cutFirst": ["Erst Fett verlieren", "Bei {bf} % Körperfett verändert eine Diät dein Aussehen am meisten, und Muskeln, die du jetzt aufbaust, blieben versteckt. Halte das Protein hoch und trainiere weiter schwer, damit die Magermasse bleibt, während das Fett geht."], "leanBulk": ["Aufbauen: sauberer Aufbau", "Du bist schlank genug und hast Luft nach oben. Iss einen kleinen Überschuss (etwa 0,25 % deines Körpergewichts pro Woche) und schieb eine 3–6-wöchige Mini-Diät ein, wenn das Körperfett steigt."], "nearCeiling": ["Nah an deinem Limit", "Du hast den Großteil deines natürlichen Potenzials aufgebaut. Ab hier geht es langsam: Gewicht halten oder Recomp, auf Kraft gehen und das Körperfett dort halten, wo es dir gefällt."], "cutToReveal": ["Diät, um es zu zeigen", "Du hast den Großteil deiner Muskeln aufgebaut, eine Diät bringt sie zum Vorschein. Nimm langsam ab (etwa 0,5–0,7 % des Körpergewichts pro Woche) und halte das Protein hoch, damit du behältst, was du aufgebaut hast."]}}, lang = document.documentElement.lang;
+  var f = document.getElementById('lean'), out = document.getElementById('out'), err = document.getElementById('err');
+  function n(v, d) { return v.toLocaleString(lang, { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function fill(s, v) { return s.replace('{v}', v); }
+  function num(id) { var x = parseFloat(String(document.getElementById(id).value).replace(',', '.')); return isFinite(x) ? x : NaN; }
+  function imperial() { return f.units.value === 'imperial'; }
+  function syncUnits() {
+    var imp = imperial();
+    document.querySelectorAll('[data-u=metric]').forEach(function (e) { e.hidden = imp; });
+    document.querySelectorAll('[data-u=imperial]').forEach(function (e) { e.hidden = !imp; });
+  }
+  Array.prototype.forEach.call(f.querySelectorAll('input[name=units]'), function (r) { r.addEventListener('change', syncUnits); });
+  syncUnits();
+
+  function projection(lean, headroom, male, months) {
+    var cap = (male ? 7 : 3.5) / 12, share = 1 - Math.pow(0.7, 1 / 12);
+    function path(pace) {
+      var l = lean, left = Math.max(0, headroom), o = [lean];
+      for (var i = 0; i < months; i++) { var g = Math.min(left * share, cap) * pace; l += g; left -= g; o.push(l); }
+      return o;
+    }
+    return { likely: path(1), slow: path(0.5) };
+  }
+
+  function chart(p, ceiling, k, unit) {
+    var W = 640, H = 240, l = 50, r = 14, t = 14, b = 28, months = p.likely.length - 1;
+    var lo = p.likely[0] * k, hi = Math.max(ceiling * k, p.likely[months] * k);
+    var pad = Math.max(1, (hi - lo) * 0.12); lo = Math.floor(lo - pad); hi = Math.ceil(hi + pad);
+    function x(m) { return l + (W - l - r) * m / months; }
+    function y(v) { return t + (H - t - b) * (1 - (v - lo) / (hi - lo)); }
+    function line(arr) { return arr.map(function (v, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v * k).toFixed(1); }).join(''); }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + L.chart + '">';
+    for (var j = 0; j <= 3; j++) {
+      var v = lo + (hi - lo) * j / 3, yy = y(v).toFixed(1);
+      s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--line)"/>';
+      s += '<text x="' + (l - 8) + '" y="' + (+yy + 4) + '" text-anchor="end">' + n(v, 0) + ' ' + unit + '</text>';
+    }
+    for (var yr = 0; yr <= months / 12; yr++) {
+      s += '<text x="' + x(yr * 12).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + (yr === 0 ? 'start' : yr * 12 === months ? 'end' : 'middle') + '">' + (yr ? fill(L.yr, yr) : L.now) + '</text>';
+    }
+    var cy = y(ceiling * k).toFixed(1);
+    s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + cy + '" y2="' + cy + '" stroke="var(--green)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>';
+    s += '<path d="' + line(p.slow) + '" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 6"/>';
+    s += '<path d="' + line(p.likely) + '" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>';
+    s += '<circle cx="' + x(0) + '" cy="' + y(p.likely[0] * k).toFixed(1) + '" r="5" fill="var(--accent)"/>';
+    return s + '</svg>';
+  }
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var male = f.sex.value === 'male', imp = imperial();
+    var cm = imp ? (num('ft') * 12 + (num('in') || 0)) * 2.54 : num('cm');
+    var kg = imp ? num('lb') * 0.45359237 : num('kg');
+    var bf = num('bf');
+    if (!(cm >= 120 && cm <= 230 && kg >= 30 && kg <= 250 && bf >= 3 && bf <= 60)) { err.hidden = false; out.hidden = true; return; }
+    err.hidden = true;
+    var h = cm / 100, lean = kg * (1 - bf / 100), ffmi = lean / (h * h), norm = ffmi + 6.1 * (1.8 - h);
+    var top = male ? 25 : 21, base = male ? 18 : 15;
+    var headroom = Math.max(0, (top - norm) * h * h);
+    var nextYear = Math.min(headroom * 0.3, male ? 7 : 3.5);
+    var progress = Math.min(1, Math.max(0, (norm - base) / (top - base)));
+    var near = norm >= top - 1.5, leanBF = male ? 15 : 22, highBF = male ? 20 : 30;
+    var posture = bf >= highBF ? (near ? 'cutToReveal' : 'cutFirst') : near ? (bf <= leanBF ? 'nearCeiling' : 'cutToReveal') : 'leanBulk';
+    var k = imp ? 2.20462262 : 1, unit = imp ? 'lb' : 'kg';
+    function m(v) { return n(v * k, 1) + ' ' + unit; }
+    var a = L.advice[posture];
+    out.innerHTML =
+      '<div class="stats">' +
+      '<div class="stat"><div class="k">' + L.lean + '</div><div class="v">' + m(lean) + '</div><div class="s">' + fill(L.fat, m(kg - lean)) + '</div></div>' +
+      '<div class="stat"><div class="k">' + L.ffmi + '</div><div class="v">' + n(norm, 1) + '</div><div class="s">' + fill(L.ffmi_sub, n(ffmi, 1)) + '</div></div>' +
+      '<div class="stat"><div class="k">' + L.left + '</div><div class="v">' + m(headroom) + '</div><div class="s">' + fill(L.left_sub, top) + '</div></div>' +
+      '<div class="stat"><div class="k">' + L.year + '</div><div class="v">+' + m(nextYear) + '</div><div class="s">' + L.year_sub + '</div></div>' +
+      '</div>' +
+      '<div><div class="bar"><i style="width:' + Math.round(progress * 100) + '%"></i></div><p class="note">' + fill(L.progress, Math.round(progress * 100)) + '</p></div>' +
+      '<div class="advice"><h3>' + a[0] + '</h3><p>' + a[1].replace('{bf}', n(bf, 0)) + '</p></div>' +
+      '<div class="chartbox"><h3>' + L.chart + '</h3>' + chart(projection(lean, headroom, male, 60), lean + headroom, k, unit) +
+      '<ul class="legend"><li>' + L.likely + '</li><li class="slow">' + L.slow + '</li><li class="ceil">' + L.ceiling + '</li></ul></div>';
+    out.hidden = false;
+    out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+})();
+</script>
+</main>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="./"><img src="../assets/img/icon.png" alt="" width="34" height="34">GainCurve</a><p>GainCurve kommt von noubyte, einem unabhängigen Entwickler aus Hamburg.</p>
+<p><a href="mailto:noubyte@absan.de">noubyte@absan.de</a></p></div>
+<div><h4>GainCurve</h4><ul><li><a href="https://apps.apple.com/de/app/id6815361794">App Store</a></li><li><a href="magermasse-rechner.html">Magermasse-Rechner</a></li><li><a href="support.html">Support</a></li><li><a href="privacy.html">Datenschutz</a></li></ul></div>
+<div><h4>Weitere Apps</h4><ul><li><a href="https://apps.apple.com/de/app/id6758464286">Sessionist – Spielzeit-Tracker</a></li><li><a href="https://apps.apple.com/de/app/id6816476757">DayCurve – Koffein & Schlaf</a></li></ul></div>
+</div>
+<p class="small">© 2026 noubyte. Lebensmitteldaten: USDA FoodData Central, Ciqual © ANSES, CoFID © Crown copyright, Open Food Facts (ODbL). App Store ist eine Dienstleistungsmarke der Apple Inc.</p>
+</div></footer>
+</body>
+</html>

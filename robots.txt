@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://n-elnouby.github.io/GainCurve/sitemap.xml

@@ -1,33 +1,74 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GainCurve: Level Up Fitness</title><style>
-:root { --ink:#1b1b1f; --muted:#6b6b74; --bg:#faf8f5; --card:#fff; --accent:#e8622a; }
-@media (prefers-color-scheme: dark) { :root { --ink:#f1efec; --muted:#a3a3ab; --bg:#141416; --card:#1e1e22; } }
-* { box-sizing: border-box; }
-body { margin:0; font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
-main { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; }
-h1 { font-size: 34px; line-height:1.15; margin: 0 0 6px; }
-h2 { font-size: 21px; margin: 32px 0 6px; }
-p, li { color: var(--ink); }
-.muted { color: var(--muted); }
-a { color: var(--accent); }
-nav { display:flex; gap:18px; margin-bottom: 32px; font-weight:600; }
-nav a { text-decoration:none; }
-.card { background:var(--card); border-radius:16px; padding:18px 20px; margin: 14px 0; }
-</style></head>
-<body><main>
-<nav><a href="./">GainCurve</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
-<h1>GainCurve: Level Up Fitness</h1>
-<p class="muted">Train, eat, level up — for iPhone and Apple Watch.</p>
-<div class="card">
-<p>GainCurve turns your training and nutrition into a role-playing game. Log sets with progressive-overload targets, follow a training plan, track food and micronutrients, and earn XP and levels for the work you put in.</p>
-<ul>
-<li>Workout logger with warm-ups, supersets, rest timer and lock-screen controls</li>
-<li>Training plans, cardio timers and weekly zone 2 / zone 5 minutes</li>
-<li>Food log with barcode scanner, 15,000+ foods, recipes and micronutrients</li>
-<li>Adaptive calorie target from your weight trend</li>
-<li>Apple Watch app with heart rate; Apple Health integration</li>
-</ul>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GainCurve – Workout Tracker, Calorie Counter &amp; XP Levels</title>
+<meta name="description" content="GainCurve turns training and nutrition into a role-playing game: a gym log with progressive-overload targets, a calorie counter with 15,000+ offline foods, and XP for every set and meal. For iPhone and Apple Watch.">
+<meta name="theme-color" content="#F6F2EB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131318" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6815361794">
+<link rel="canonical" href="https://n-elnouby.github.io/GainCurve/">
+<link rel="alternate" hreflang="en" href="https://n-elnouby.github.io/GainCurve/">
+<link rel="alternate" hreflang="de" href="https://n-elnouby.github.io/GainCurve/de/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GainCurve – Workout Tracker, Calorie Counter &amp; XP Levels">
+<meta property="og:description" content="GainCurve turns training and nutrition into a role-playing game: a gym log with progressive-overload targets, a calorie counter with 15,000+ offline foods, and XP for every set and meal. For iPhone and Apple Watch.">
+<meta property="og:url" content="https://n-elnouby.github.io/GainCurve/">
+<meta property="og:image" content="https://n-elnouby.github.io/GainCurve/assets/img/og-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/BricolageGrotesque-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="./"><img src="assets/img/icon.png" alt="" width="34" height="34">GainCurve</a>
+<nav class="main" aria-label="Main">
+<a class="hide-s" href="#features">Features</a><a class="hide-s" href="#faq">FAQ</a><a href="support.html">Support</a>
+<a class="lang" href="de/" hreflang="de" lang="de">Deutsch</a>
+</nav></div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div><p class="eyebrow">Train. Eat. Level up.</p><h1>Your fitness, <em>one XP at a time.</em></h1><p class="lead">GainCurve is a workout tracker and calorie counter that turns your progress into a game. Every set, meal and check-in earns XP, and every level brings you closer to the next summit.</p>
+<div class="cta"><a class="btn" href="https://apps.apple.com/app/id6815361794"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="small">Download on the</span><span class="big">App Store</span></span></a></div><ul class="facts"><li>Free to download</li><li>iPhone & Apple Watch</li><li>No account, no ads</li></ul></div>
+<div class="phones"><div class="phone p1"><img src="assets/shots/en/today.webp" alt="The Today screen: this week’s workouts, today’s goals and calories left" width="640" height="1390"></div><div class="phone p2"><img src="assets/shots/en/journey.webp" alt="The Journey: a mountain path with your level and next title" width="640" height="1390"></div></div>
+</div></section>
+<section class="pillars" id="features"><div class="wrap"><div class="grid"><div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Everything earns XP</h3><p>Sets, records, meals, steps and weigh-ins all count. Level up from Rookie to Legend, with a new title at every summit.</p></div><div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 14h3M8 17h6"/></svg></div><h3>Knows what to lift next</h3><p>Targets for every set based on what you lifted last time, 11 training plans, and your workouts pinned to fixed weekdays.</p></div><div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Private by design</h3><p>No account, no tracking, no ads. Your training and food log stay on your iPhone and Apple Watch.</p></div></div></div></section>
+
+<section class="feature" id="train" aria-labelledby="train-h"><div class="wrap">
+<div class="media"><div class="phone"><img src="assets/shots/en/train.webp" alt="A training plan with targets for each exercise" width="640" height="1390" loading="lazy"></div><div class="phone"><img src="assets/shots/en/days.webp" alt="Training days pinned to weekdays" width="640" height="1390" loading="lazy"></div></div>
+<div><p class="eyebrow">Workouts</p><h2 id="train-h">Know what to lift <em>next.</em></h2><p class="intro">A gym log built for the gym floor: big buttons, quick entry, and a target for every set.</p><ul><li>Progressive-overload targets from your last session</li><li>11 training plans or your own routines, pinned to the weekdays you train</li><li>Warm-ups, supersets, rest timer with a 5-second countdown, record alerts</li><li>Log sets from the Lock Screen and Dynamic Island</li><li>195 exercises with how-tos, including bodyweight and weight-vest work</li></ul></div>
+</div></section>
+<section class="feature flip band" id="food" aria-labelledby="food-h"><div class="wrap">
+<div class="media"><div class="phone"><img src="assets/shots/en/food.webp" alt="The food log with calories and macros" width="640" height="1390" loading="lazy"></div></div>
+<div><p class="eyebrow">Food log</p><h2 id="food-h">Your week, <em>one calorie budget.</em></h2><p class="intro">Log food in seconds and let your target learn from your weight trend.</p><ul><li>15,000+ foods offline, plus online search and a barcode scanner</li><li>Quick add suggests what you usually eat at this time of day</li><li>Adaptive calorie target based on your smoothed weight trend</li><li>Protein, carbs, fat, fibre and six key minerals and vitamins</li><li>Your week as one budget: a big day is evened out gently</li></ul></div>
+</div></section>
+<section class="feature" id="journey" aria-labelledby="journey-h"><div class="wrap">
+<div class="media"><div class="phone"><img src="assets/shots/en/journey.webp" alt="The Journey screen with level, path and body goal" width="640" height="1390" loading="lazy"></div></div>
+<div><p class="eyebrow">Your journey</p><h2 id="journey-h">A mountain you <em>climb with XP.</em></h2><p class="intro">Watch your level rise next to your body goal, measured on your trend so one heavy morning never sets you back.</p><ul><li>Every workout, logged day and check-in moves you up the path</li><li>A new title and app icon at every summit</li><li>Body goal with milestones and a realistic pace estimate</li><li>Runs, rides and walks from Apple Health count too</li></ul></div>
+</div></section>
+<section class="feature flip band" id="progress" aria-labelledby="progress-h"><div class="wrap">
+<div class="media"><div class="phone"><img src="assets/shots/en/strength.webp" alt="Weekly sets per muscle" width="640" height="1390" loading="lazy"></div><div class="phone"><img src="assets/shots/en/rewards.webp" alt="Level rewards: colours, frames and looks" width="640" height="1390" loading="lazy"></div></div>
+<div><p class="eyebrow">Stats & rewards</p><h2 id="progress-h">Get stronger, <em>unlock more.</em></h2><p class="intro">See which muscles are getting enough work, and earn new looks as you level.</p><ul><li>Five stats that grow with your training, steps and check-ins</li><li>Weekly sets per muscle against your usual week</li><li>Accent colours, ring frames, a Classic look and Dark mode</li><li>Home Screen and Lock Screen widgets</li></ul></div>
+</div></section>
+<section class="watch" aria-labelledby="watch-h"><div class="wrap">
+<h2 id="watch-h">On your <em>wrist</em>, too.</h2><p class="intro">Train from your Apple Watch, or let it record your heart rate while you log on your iPhone. Outdoor runs, walks and rides record their route.</p><div class="watches"><div class="watchface"><img src="assets/img/watch-1.webp" alt="Start a workout on Apple Watch" width="396" height="484" loading="lazy"></div><div class="watchface"><img src="assets/img/watch-2.webp" alt="Log a set on Apple Watch" width="396" height="484" loading="lazy"></div><div class="watchface"><img src="assets/img/watch-3.webp" alt="Heart rate during a workout" width="396" height="484" loading="lazy"></div></div>
+</div></section>
+<section class="link"><div class="wrap"><div class="linkcard"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg></div><div><h3>Works with DayCurve</h3><p>With our caffeine and sleep app DayCurve, GainCurve shows last night’s sleep and the best time for your coffee next to your workout. Shared on your iPhone only.</p></div></div></div></section>
+<section class="faq" id="faq" aria-labelledby="faq-h"><div class="wrap"><h2 id="faq-h">Questions</h2><div class="list"><details><summary>Is GainCurve free?</summary><p>Yes. Workouts, plans, the food log, XP and levels are free. GainCurve Pro is optional and adds progress photos, run and strength analytics and sleep readiness.</p></details><details><summary>Do I need an account?</summary><p>No. There is no sign-up and no server. Your data stays on your iPhone and Apple Watch.</p></details><details><summary>Does it work with Apple Health?</summary><p>Yes, if you allow it. GainCurve can read your weight, steps, workouts and food logged in other apps, and save your workouts to Health.</p></details><details><summary>Do I need an Apple Watch?</summary><p>No. Everything works on iPhone. With an Apple Watch you can log sets from your wrist and get heart-rate zones.</p></details><details><summary>Does food search work offline?</summary><p>The 15,000+ built-in foods work without a connection. Online search and barcodes need the internet.</p></details><details><summary>Which languages does it support?</summary><p>English and German.</p></details><details><summary>Is it medical advice?</summary><p>No. GainCurve gives general fitness and nutrition estimates. Talk to a doctor before big changes to diet or training.</p></details></div></div></section>
+<section class="final"><div class="wrap"><div class="box"><h2>Start your climb today.</h2><p>Free on the App Store for iPhone and Apple Watch.</p><a class="btn" href="https://apps.apple.com/app/id6815361794"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="small">Download on the</span><span class="big">App Store</span></span></a></div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="./"><img src="assets/img/icon.png" alt="" width="34" height="34">GainCurve</a><p>GainCurve is made by noubyte, an independent developer in Hamburg.</p>
+<p><a href="mailto:noubyte@absan.de">noubyte@absan.de</a></p></div>
+<div><h4>GainCurve</h4><ul><li><a href="https://apps.apple.com/app/id6815361794">App Store</a></li><li><a href="lean-mass-calculator.html">Lean mass calculator</a></li><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+<div><h4>More apps</h4><ul><li><a href="https://apps.apple.com/app/id6758464286">Sessionist – game time tracker</a></li><li><a href="https://apps.apple.com/app/id6816476757">DayCurve – caffeine & sleep</a></li></ul></div>
 </div>
-<p class="muted">Questions? See <a href="support.html">Support</a> or write to <a href="mailto:noubyte@absan.de">noubyte@absan.de</a>.</p>
-</main></body></html>
+<p class="small">© 2026 noubyte. Food data: USDA FoodData Central, Ciqual © ANSES, CoFID © Crown copyright, Open Food Facts (ODbL). App Store is a service mark of Apple Inc.</p>
+</div></footer>
+</body>
+</html>
